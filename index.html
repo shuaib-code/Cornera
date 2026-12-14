@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+    <link rel="icon" type="image/x-icon" href="./assets/favicon.ico" />
+    <title>Cornera — Hot Corners &amp; Hardware Shortcuts for Windows</title>
+    <style>
+      @font-face {
+        font-family: "Outfit";
+        src: url("./assets/fonts/outfit-latin-400-normal.woff2") format("woff2");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Outfit";
+        src: url("./assets/fonts/outfit-latin-500-normal.woff2") format("woff2");
+        font-weight: 500;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Outfit";
+        src: url("./assets/fonts/outfit-latin-600-normal.woff2") format("woff2");
+        font-weight: 600;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Outfit";
+        src: url("./assets/fonts/outfit-latin-700-normal.woff2") format("woff2");
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        font-family: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        color: #0B1528;
+        background: #FFFFFF;
+        line-height: 1.7;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: inherit; text-decoration: none; }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.9em;
+        background: #F1F5F9;
+        padding: 2px 6px;
+        border-radius: 5px;
+        color: #0B1528;
+      }
+
+      /* Header */
+      header {
+        background: #FFFFFF;
+        border-bottom: 1px solid #F1F5F9;
+      }
+      .nav-wrap {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 24px;
+        height: 68px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        font-size: 19px;
+        letter-spacing: -0.02em;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        font-size: 14px;
+        font-weight: 500;
+        color: #334155;
+      }
+      .nav-links a:hover { color: #2563EB; }
+      @media (max-width: 640px) { .nav-links { display: none; } }
+
+      /* Dark Wave Top Banner */
+      .wave-banner {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(120deg, #0B1E2D 0%, #16162B 55%, #241026 100%);
+        padding: 72px 24px;
+        text-align: center;
+        color: #FFFFFF;
+      }
+      .wave-banner h1 {
+        position: relative;
+        z-index: 2;
+        max-width: 760px;
+        margin: 0 auto;
+        font-size: clamp(28px, 4vw, 42px);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.18;
+      }
+      .wave-svg {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 90px;
+        pointer-events: none;
+        opacity: 0.75;
+      }
+
+      /* Centered Reading Column */
+      .reading-col {
+        max-width: 680px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      .section-heading {
+        font-size: 30px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: #0B1528;
+        text-align: center;
+        margin-bottom: 24px;
+      }
+
+      /* Download Block */
+      .download-block { padding: 72px 0; background: #FFFFFF; }
+      .download-block p { color: #334155; font-size: 16px; margin-bottom: 20px; }
+      .meta-list {
+        list-style: none;
+        margin: 20px 0 24px;
+        color: #334155;
+        font-size: 15px;
+      }
+      .meta-list li { margin-bottom: 6px; }
+      .meta-list strong { color: #0B1528; font-weight: 600; }
+      .cta-center { text-align: center; margin-top: 32px; }
+      .pill-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 9999px;
+        background: #2563EB;
+        color: #FFFFFF;
+        padding: 13px 32px;
+        font-size: 15px;
+        font-weight: 600;
+        border: none;
+        cursor: pointer;
+        transition: background-color 0.16s ease, transform 0.16s ease;
+      }
+      .pill-btn:hover { background: #1D4ED8; transform: translateY(-1px); }
+
+      /* Open Borderless Specs Strip */
+      .specs-band {
+        background: #F4F7FF;
+        padding: 64px 24px;
+      }
+      .specs-grid {
+        max-width: 1040px;
+        margin: 36px auto 0;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+        text-align: center;
+      }
+      @media (max-width: 720px) { .specs-grid { grid-template-columns: repeat(2, 1fr); } }
+      .spec-num {
+        font-size: 40px;
+        font-weight: 700;
+        color: #2563EB;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+      }
+      .spec-label {
+        margin-top: 6px;
+        font-size: 14px;
+        font-weight: 500;
+        color: #334155;
+      }
+
+      /* Open 3-Column Feature Overview */
+      .features-band {
+        background: #FFFFFF;
+        padding: 76px 24px;
+      }
+      .features-grid {
+        max-width: 1100px;
+        margin: 40px auto 0;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 40px;
+      }
+      @media (max-width: 820px) { .features-grid { grid-template-columns: 1fr; gap: 28px; } }
+      .features-grid h3 {
+        font-size: 18px;
+        font-weight: 700;
+        color: #0B1528;
+        margin-bottom: 10px;
+        letter-spacing: -0.01em;
+      }
+      .features-grid p {
+        font-size: 15px;
+        color: #475569;
+        line-height: 1.7;
+      }
+
+      /* Vertical Editorial Steps (No Cards) */
+      .editorial-band { padding: 68px 0; background: #FFFFFF; border-top: 1px solid #F1F5F9; }
+      .editorial-band.alt { background: #F8FAFF; }
+      .step-item {
+        padding: 24px 0;
+        border-bottom: 1px solid #E2E8F0;
+      }
+      .step-item:last-child { border-bottom: none; }
+      .step-title {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        font-size: 18px;
+        font-weight: 700;
+        color: #0B1528;
+        margin-bottom: 8px;
+      }
+      .step-num {
+        font-size: 13px;
+        font-weight: 700;
+        color: #2563EB;
+        letter-spacing: 0.04em;
+      }
+      .step-item p { font-size: 15px; color: #334155; }
+
+      /* Checksum Monospace Line */
+      .hash-line {
+        margin: 16px 0;
+        padding: 12px 14px;
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 8px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 13px;
+        word-break: break-all;
+        color: #0B1528;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .copy-btn {
+        flex-shrink: 0;
+        border-radius: 9999px;
+        background: #EFF6FF;
+        color: #2563EB;
+        border: none;
+        padding: 6px 14px;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .copy-btn:hover { background: #DBEAFE; }
+
+      /* Footer */
+      footer {
+        background: #FFFFFF;
+        border-top: 1px solid #F1F5F9;
+        padding: 36px 24px;
+      }
+      .footer-inner {
+        max-width: 1120px;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        font-size: 13px;
+        color: #64748B;
+      }
+      .footer-inner a { color: #2563EB; font-weight: 500; }
+      .footer-inner a:hover { text-decoration: underline; }
+
+      /* Floating Scroll-to-Top */
+      .scroll-top {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        width: 44px;
+        height: 44px;
+        border-radius: 9999px;
+        background: #FFFFFF;
+        border: 1px solid #F1F5F9;
+        box-shadow: 0 6px 20px rgba(11, 21, 40, 0.1);
+        color: #2563EB;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: transform 0.16s ease;
+      }
+      .scroll-top:hover { transform: translateY(-2px); }
+    </style>
+  </head>
+  <body id="top">
+    <header>
+      <div class="nav-wrap">
+        <a href="#top" class="brand">
+          <img src="./assets/icon.svg" alt="Cornera" width="28" height="28" />
+          <span>Cornera</span>
+        </a>
+        <nav class="nav-links">
+          <a href="#features">Features</a>
+          <a href="#install">Install</a>
+          <a href="#verify">Verify Checksum</a>
+          <a href="#uninstall">Uninstall</a>
+          <a href="https://mohammad-shuaib.vercel.app/" target="_blank" rel="noopener noreferrer">Mohammad Shuaib</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="wave-banner">
+      <h1>Hot Corners &amp; Hardware Shortcuts for Windows</h1>
+      <svg class="wave-svg" viewBox="0 0 1440 90" fill="none" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 70 C 320 20, 620 95, 960 40 C 1180 5, 1340 55, 1440 35" stroke="#22D3EE" stroke-width="1.5" stroke-opacity="0.5" stroke-dasharray="3 6" />
+        <path d="M0 82 C 360 35, 720 90, 1080 50 C 1260 30, 1380 70, 1440 55" stroke="#EC4899" stroke-width="1.5" stroke-opacity="0.4" stroke-dasharray="2 5" />
+      </svg>
+    </section>
+
+    <section class="download-block">
+      <div class="reading-col">
+        <h2 class="section-heading">Download Cornera</h2>
+        <p>
+          Cornera is a lightweight, 100% offline Windows utility that brings
+          precision screen hot corners and hardware F1/F2 shortcuts to your
+          desktop with zero external dependencies.
+        </p>
+        <ul class="meta-list">
+          <li><strong>Version:</strong> 1.0.0</li>
+          <li><strong>Date:</strong> December 15, 2026</li>
+          <li><strong>OS:</strong> Windows 10, Windows 11 (64-bit)</li>
+          <li><strong>Size:</strong> 5.01 MB (ZIP) / 11.45 MB (EXE)</li>
+        </ul>
+        <p>
+          Download the ZIP archive, extract <code>Cornera.exe</code>, and
+          follow the step-by-step installation guide below.
+        </p>
+        <div class="cta-center">
+          <a href="./downloads/Cornera-Windows-x64.zip" download class="pill-btn">
+            Download Cornera (.zip)
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="specs-band">
+      <h2 class="section-heading">Built for speed and reliability</h2>
+      <div class="specs-grid">
+        <div>
+          <div class="spec-num">30ms</div>
+          <div class="spec-label">Corner polling</div>
+        </div>
+        <div>
+          <div class="spec-num">8px</div>
+          <div class="spec-label">Corner hitboxes</div>
+        </div>
+        <div>
+          <div class="spec-num">100%</div>
+          <div class="spec-label">Local &amp; offline</div>
+        </div>
+        <div>
+          <div class="spec-num">0</div>
+          <div class="spec-label">External dependencies</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="features-band">
+      <h2 class="section-heading">Everything you need, nothing you don&apos;t</h2>
+      <div class="features-grid">
+        <div>
+          <h3>Screen Hot Corners</h3>
+          <p>
+            Trigger Windows Task View (<code>Win+Tab</code>) or persistent
+            Alt-Tab (<code>Ctrl+Alt+Tab</code>) simply by moving the cursor into
+            any screen corner.
+          </p>
+        </div>
+        <div>
+          <h3>One-Key Hardware Shortcuts</h3>
+          <p>
+            Remap <code>F1</code> to Copy (<code>Ctrl+C</code>) and
+            <code>F2</code> to Paste (<code>Ctrl+V</code>) globally using native
+            Win32 low-level hooks.
+          </p>
+        </div>
+        <div>
+          <h3>Persistent Offline Control Panel</h3>
+          <p>
+            Customize corners, toggle hotkeys, and view 24H to Lifetime local
+            SQLite usage stats at <code>http://127.0.0.1:444</code>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" class="editorial-band">
+      <div class="reading-col">
+        <h2 class="section-heading">Installation Guide</h2>
+
+        <div class="step-item">
+          <div class="step-title">
+            <span class="step-num">01</span>
+            <span>Download the ZIP Archive</span>
+          </div>
+          <p>
+            Click the Download button above to save
+            <code>Cornera-Windows-x64.zip</code> to your <code>Downloads</code>
+            folder.
+          </p>
+        </div>
+
+        <div class="step-item">
+          <div class="step-title">
+            <span class="step-num">02</span>
+            <span>Extract Cornera.exe</span>
+          </div>
+          <p>
+            Right-click <code>Cornera-Windows-x64.zip</code>, choose
+            <strong>Extract All...</strong>, and click <strong>Extract</strong>
+            to unpack <code>Cornera.exe</code>.
+          </p>
+        </div>
+
+        <div class="step-item">
+          <div class="step-title">
+            <span class="step-num">03</span>
+            <span>Run Cornera.exe (Windows SmartScreen)</span>
+          </div>
+          <p>
+            Double-click <code>Cornera.exe</code>. Because Cornera is an
+            independent unsigned executable, Windows Defender SmartScreen may
+            show <em>&ldquo;Windows protected your PC&rdquo;</em>. Click
+            <strong>More info</strong>, then click <strong>Run anyway</strong>.
+          </p>
+        </div>
+
+        <div class="step-item">
+          <div class="step-title">
+            <span class="step-num">04</span>
+            <span>Automatic Installation &amp; First Launch</span>
+          </div>
+          <p>
+            Cornera automatically installs itself to
+            <code>%LOCALAPPDATA%\Cornera\Cornera.exe</code>, registers Windows
+            Startup (<code>HKCU\Software\Microsoft\Windows\CurrentVersion\Run</code>),
+            runs quietly in the System Tray, and opens the local Control Panel
+            at <code>http://127.0.0.1:444</code>.
+          </p>
+        </div>
+
+        <div class="step-item">
+          <div class="step-title">
+            <span class="step-num">05</span>
+            <span>Open Settings Anytime</span>
+          </div>
+          <p>
+            Click the Cornera icon in the Windows System Tray and press
+            <strong>Open Dashboard</strong> whenever you want to adjust hot
+            corners, hotkeys, or check usage stats. All settings are saved
+            automatically in SQLite and persist across shutdowns and reboots.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="verify" class="editorial-band alt">
+      <div class="reading-col">
+        <h2 class="section-heading">Verify Checksum (SHA-256)</h2>
+        <p style="color:#334155; font-size:15px; margin-bottom:16px;">
+          Verifying the SHA-256 checksum confirms your downloaded ZIP archive is
+          authentic and unmodified before running it.
+        </p>
+
+        <div class="hash-line">
+          <span id="officialHash">17A5F36B19BB0BBA406ADB2331D7234677993CD4BDAF9D79619F9686F25DA4B9</span>
+          <button
+            type="button"
+            class="copy-btn"
+            onclick="navigator.clipboard.writeText(document.getElementById('officialHash').innerText); this.innerText='Copied';"
+          >
+            Copy hash
+          </button>
+        </div>
+        <p style="font-size:13px; color:#64748B; margin-bottom:20px;">
+          Also published in <a href="./downloads/SHA256SUMS.txt" style="color:#2563EB;">SHA256SUMS.txt</a>.
+        </p>
+
+        <div class="step-item">
+          <div class="step-title">
+            <span class="step-num">01</span>
+            <span>Open PowerShell in your Downloads folder</span>
+          </div>
+          <p>
+            Open the folder containing <code>Cornera-Windows-x64.zip</code>,
+            click the address bar, type <code>powershell</code>, and press
+            <strong>Enter</strong>.
+          </p>
+        </div>
+
+        <div class="step-item">
+          <div class="step-title">
+            <span class="step-num">02</span>
+            <span>Run the hash command</span>
+          </div>
+          <div class="hash-line">
+            <span id="psCmd">Get-FileHash .\Cornera-Windows-x64.zip -Algorithm SHA256</span>
+            <button
+              type="button"
+              class="copy-btn"
+              onclick="navigator.clipboard.writeText(document.getElementById('psCmd').innerText); this.innerText='Copied';"
+            >
+              Copy
+            </button>
+          </div>
+          <p style="font-size:13px; color:#64748B;">
+            Command Prompt alternative: <code>certutil -hashfile Cornera-Windows-x64.zip SHA256</code>
+          </p>
+        </div>
+
+        <div class="step-item">
+          <div class="step-title">
+            <span class="step-num">03</span>
+            <span>Compare the output</span>
+          </div>
+          <p>
+            Compare the <strong>Hash</strong> printed in PowerShell against the
+            official SHA-256 hash above (case-insensitive).
+          </p>
+        </div>
+
+        <div class="step-item">
+          <div class="step-title">
+            <span class="step-num">04</span>
+            <span>Confirm match</span>
+          </div>
+          <p>
+            <strong>Exact match:</strong> The file is 100% genuine and intact.
+            <strong>Mismatch:</strong> Delete the file and download it again.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="uninstall" class="editorial-band">
+      <div class="reading-col">
+        <h2 class="section-heading">Uninstall Cornera</h2>
+
+        <div class="step-item">
+          <div class="step-title">
+            <span class="step-num">01</span>
+            <span>Stop Cornera</span>
+          </div>
+          <p>
+            Open <strong>Task Manager</strong> (<code>Ctrl+Shift+Esc</code>),
+            select <strong>Cornera</strong>, and click <strong>End task</strong>
+            (or run <code>Stop-Process -Name "Cornera" -Force</code> in
+            PowerShell).
+          </p>
+        </div>
+
+        <div class="step-item">
+          <div class="step-title">
+            <span class="step-num">02</span>
+            <span>Disable Windows Startup</span>
+          </div>
+          <p>
+            Open <strong>Task Manager → Startup apps</strong>, find
+            <strong>Cornera</strong>, and set it to <strong>Disabled</strong>
+            (or remove <code>Cornera</code> from
+            <code>HKCU\Software\Microsoft\Windows\CurrentVersion\Run</code>).
+          </p>
+        </div>
+
+        <div class="step-item">
+          <div class="step-title">
+            <span class="step-num">03</span>
+            <span>Delete Local Data</span>
+          </div>
+          <p>
+            Press <code>Win+R</code>, enter <code>%LOCALAPPDATA%</code>, press
+            <strong>Enter</strong>, and delete the <strong>Cornera</strong>
+            folder.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-inner">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <img src="./assets/icon.svg" alt="Cornera" width="20" height="20" />
+          <span>Cornera • Windows x64 • 100% Local</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:16px;">
+          <a href="./downloads/SHA256SUMS.txt">SHA256SUMS.txt</a>
+          <span>Built by <a href="https://mohammad-shuaib.vercel.app/" target="_blank" rel="noopener noreferrer">Mohammad Shuaib</a></span>
+        </div>
+      </div>
+    </footer>
+
+    <a href="#top" class="scroll-top" aria-label="Scroll to top">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 15l-6-6-6 6" />
+      </svg>
+    </a>
+  </body>
+</html>
