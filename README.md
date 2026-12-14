@@ -2,6 +2,7 @@
   <img src="./assets/icon.svg" alt="Cornera Logo" width="64" height="64" />
   <h1>Cornera</h1>
   <p>Hot Corners &amp; Hardware Shortcuts for Windows 10/11 (64-bit)</p>
+  <p><a href="https://cornera.vercel.app/">https://cornera.vercel.app/</a></p>
 </div>
 
 ---

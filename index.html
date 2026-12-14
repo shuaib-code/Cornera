@@ -3,35 +3,259 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="google-site-verification" content="v7jJliy4Wideu8vmnsjhd6rQc67apJDMz949ndoOh5U" />
-    <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
-    <link rel="icon" type="image/x-icon" href="./assets/favicon.ico" />
-    <title>Cornera — Hot Corners &amp; Hardware Shortcuts for Windows</title>
+    <title>Cornera — Free Hot Corners &amp; F1/F2 Shortcuts for Windows 11/10</title>
+    <meta
+      name="description"
+      content="Add Mac-style hot corners (Task View &amp; Alt-Tab) and one-key F1 Copy / F2 Paste shortcuts to Windows 11 &amp; 10. Free, lightweight, 100% offline single EXE."
+    />
+    <link rel="canonical" href="https://cornera.vercel.app/" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="author" content="Mohammad Shuaib" />
+    <meta name="theme-color" content="#2563EB" />
+    <meta
+      name="google-site-verification"
+      content="v7jJliy4Wideu8vmnsjhd6rQc67apJDMz949ndoOh5U"
+    />
+
+    <!-- Favicons & App Manifest -->
+    <link rel="icon" type="image/svg+xml" href="/assets/icon.svg" />
+    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Font Preload -->
+    <link
+      rel="preload"
+      href="/assets/fonts/outfit-latin-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/assets/fonts/outfit-latin-700-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://cornera.vercel.app/" />
+    <meta property="og:site_name" content="Cornera" />
+    <meta
+      property="og:title"
+      content="Cornera — Free Hot Corners &amp; F1/F2 Shortcuts for Windows 11/10"
+    />
+    <meta
+      property="og:description"
+      content="Add Mac-style hot corners (Task View &amp; Alt-Tab) and one-key F1 Copy / F2 Paste shortcuts to Windows 11 &amp; 10. Free, lightweight, 100% offline single EXE."
+    />
+    <meta property="og:image" content="https://cornera.vercel.app/assets/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Cornera — Hot Corners and Instant Shortcuts for Windows 11 and 10"
+    />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Cornera — Free Hot Corners &amp; F1/F2 Shortcuts for Windows 11/10"
+    />
+    <meta
+      name="twitter:description"
+      content="Add Mac-style hot corners (Task View &amp; Alt-Tab) and one-key F1 Copy / F2 Paste shortcuts to Windows 11 &amp; 10. Free, lightweight, 100% offline single EXE."
+    />
+    <meta name="twitter:image" content="https://cornera.vercel.app/assets/og-image.png" />
+    <meta
+      name="twitter:image:alt"
+      content="Cornera — Hot Corners and Instant Shortcuts for Windows 11 and 10"
+    />
+
+    <!-- Optional Google Analytics 4 (replace G-XXXXXXXXXX with your Measurement ID)
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX');
+    </script>
+    -->
+
+    <!-- Structured Data (JSON-LD @graph) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://mohammad-shuaib.vercel.app/#person",
+            "name": "Mohammad Shuaib",
+            "url": "https://mohammad-shuaib.vercel.app/"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://cornera.vercel.app/#website",
+            "url": "https://cornera.vercel.app/",
+            "name": "Cornera",
+            "publisher": {
+              "@id": "https://mohammad-shuaib.vercel.app/#person"
+            }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://cornera.vercel.app/#software",
+            "name": "Cornera",
+            "alternateName": "Cornera Hot Corners for Windows",
+            "operatingSystem": "Windows 10, Windows 11 (64-bit)",
+            "applicationCategory": "UtilitiesApplication",
+            "applicationSubCategory": "Desktop Productivity Utility",
+            "softwareVersion": "1.0.0",
+            "datePublished": "2026-12-15",
+            "dateModified": "2026-12-15",
+            "fileSize": "5.01 MB",
+            "downloadUrl": "https://cornera.vercel.app/downloads/Cornera-Windows-x64.zip",
+            "installUrl": "https://cornera.vercel.app/#install",
+            "screenshot": "https://cornera.vercel.app/assets/og-image.png",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock"
+            },
+            "featureList": [
+              "Screen Hot Corners for Windows Task View (Win+Tab) and persistent Alt-Tab (Ctrl+Alt+Tab)",
+              "Global F1 to Copy (Ctrl+C) and F2 to Paste (Ctrl+V) hardware key remapping",
+              "Local SQLite persistent settings and 24H to Lifetime usage analytics",
+              "Offline single-screen control panel at http://127.0.0.1:444",
+              "Silent Windows System Tray and automatic startup registration"
+            ],
+            "author": {
+              "@id": "https://mohammad-shuaib.vercel.app/#person"
+            }
+          },
+          {
+            "@type": "HowTo",
+            "@id": "https://cornera.vercel.app/#howto",
+            "name": "How to Install Cornera on Windows 11 & 10",
+            "step": [
+              {
+                "@type": "HowToStep",
+                "position": 1,
+                "name": "Download the ZIP Archive",
+                "text": "Download Cornera-Windows-x64.zip to your Downloads folder."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 2,
+                "name": "Extract Cornera.exe",
+                "text": "Right-click Cornera-Windows-x64.zip, choose Extract All..., and click Extract to unpack Cornera.exe."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 3,
+                "name": "Run Cornera.exe and Allow SmartScreen",
+                "text": "Double-click Cornera.exe. If Windows Defender SmartScreen shows 'Windows protected your PC', click More info, then click Run anyway."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 4,
+                "name": "Customize via System Tray Dashboard",
+                "text": "Cornera installs to %LOCALAPPDATA%\\Cornera\\Cornera.exe, registers Windows Startup, and opens the local Control Panel at http://127.0.0.1:444."
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://cornera.vercel.app/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I get Mac-style hot corners on Windows 11 or Windows 10?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Run Cornera.exe and assign Task View (Win+Tab) or Alt-Tab List (Ctrl+Alt+Tab) to any of the four screen corners in the local Control Panel. Cornera polls the cursor every 30ms with an 8px corner hitbox."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does Cornera require an internet connection or send my data anywhere?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Cornera is 100% offline with zero external network calls. All settings and usage counts are stored locally on your PC in %LOCALAPPDATA%\\Cornera\\cornera.db."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why does Windows Defender SmartScreen warn when opening Cornera.exe?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Cornera is an independent, free utility without a paid EV code-signing certificate. Windows SmartScreen displays a standard warning for new unsigned executables; click More info and then Run anyway, or verify the SHA-256 checksum first."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do the F1 Copy and F2 Paste shortcuts work across apps?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Cornera uses a low-level Win32 keyboard hook (WH_KEYBOARD_LL) to suppress the default F1/F2 key and synthesize hardware Ctrl+C and Ctrl+V events via SendInput, so they work reliably across Windows apps."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do my hot corner and hotkey settings stay saved after shutting down my PC?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Every change is persisted immediately to SQLite in WAL mode and loaded automatically before hooks start on Windows boot."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I open the Cornera dashboard or completely uninstall it?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Click the Cornera icon in the Windows System Tray and select Open Dashboard. To uninstall, end Cornera.exe in Task Manager, disable Cornera in Startup apps, and delete the %LOCALAPPDATA%\\Cornera\\ folder."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
     <style>
       @font-face {
         font-family: "Outfit";
-        src: url("./assets/fonts/outfit-latin-400-normal.woff2") format("woff2");
+        src: url("/assets/fonts/outfit-latin-400-normal.woff2") format("woff2");
         font-weight: 400;
         font-style: normal;
         font-display: swap;
       }
       @font-face {
         font-family: "Outfit";
-        src: url("./assets/fonts/outfit-latin-500-normal.woff2") format("woff2");
+        src: url("/assets/fonts/outfit-latin-500-normal.woff2") format("woff2");
         font-weight: 500;
         font-style: normal;
         font-display: swap;
       }
       @font-face {
         font-family: "Outfit";
-        src: url("./assets/fonts/outfit-latin-600-normal.woff2") format("woff2");
+        src: url("/assets/fonts/outfit-latin-600-normal.woff2") format("woff2");
         font-weight: 600;
         font-style: normal;
         font-display: swap;
       }
       @font-face {
         font-family: "Outfit";
-        src: url("./assets/fonts/outfit-latin-700-normal.woff2") format("woff2");
+        src: url("/assets/fonts/outfit-latin-700-normal.woff2") format("woff2");
         font-weight: 700;
         font-style: normal;
         font-display: swap;
@@ -46,6 +270,10 @@
         -webkit-font-smoothing: antialiased;
       }
       a { color: inherit; text-decoration: none; }
+      a:focus-visible, button:focus-visible, summary:focus-visible {
+        outline: 2px solid #2563EB;
+        outline-offset: 2px;
+      }
       code {
         font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         font-size: 0.9em;
@@ -55,7 +283,6 @@
         color: #0B1528;
       }
 
-      /* Header */
       header {
         background: #FFFFFF;
         border-bottom: 1px solid #F1F5F9;
@@ -80,15 +307,14 @@
       .nav-links {
         display: flex;
         align-items: center;
-        gap: 28px;
+        gap: 24px;
         font-size: 14px;
         font-weight: 500;
         color: #334155;
       }
       .nav-links a:hover { color: #2563EB; }
-      @media (max-width: 640px) { .nav-links { display: none; } }
+      @media (max-width: 720px) { .nav-links { display: none; } }
 
-      /* Dark Wave Top Banner */
       .wave-banner {
         position: relative;
         overflow: hidden;
@@ -100,7 +326,7 @@
       .wave-banner h1 {
         position: relative;
         z-index: 2;
-        max-width: 760px;
+        max-width: 780px;
         margin: 0 auto;
         font-size: clamp(28px, 4vw, 42px);
         font-weight: 700;
@@ -117,9 +343,8 @@
         opacity: 0.75;
       }
 
-      /* Centered Reading Column */
       .reading-col {
-        max-width: 680px;
+        max-width: 720px;
         margin: 0 auto;
         padding: 0 24px;
       }
@@ -132,7 +357,6 @@
         margin-bottom: 24px;
       }
 
-      /* Download Block */
       .download-block { padding: 72px 0; background: #FFFFFF; }
       .download-block p { color: #334155; font-size: 16px; margin-bottom: 20px; }
       .meta-list {
@@ -160,7 +384,6 @@
       }
       .pill-btn:hover { background: #1D4ED8; transform: translateY(-1px); }
 
-      /* Open Borderless Specs Strip */
       .specs-band {
         background: #F4F7FF;
         padding: 64px 24px;
@@ -188,7 +411,6 @@
         color: #334155;
       }
 
-      /* Open 3-Column Feature Overview */
       .features-band {
         background: #FFFFFF;
         padding: 76px 24px;
@@ -214,7 +436,6 @@
         line-height: 1.7;
       }
 
-      /* Vertical Editorial Steps (No Cards) */
       .editorial-band { padding: 68px 0; background: #FFFFFF; border-top: 1px solid #F1F5F9; }
       .editorial-band.alt { background: #F8FAFF; }
       .step-item {
@@ -239,7 +460,6 @@
       }
       .step-item p { font-size: 15px; color: #334155; }
 
-      /* Checksum Monospace Line */
       .hash-line {
         margin: 16px 0;
         padding: 12px 14px;
@@ -269,7 +489,30 @@
       }
       .copy-btn:hover { background: #DBEAFE; }
 
-      /* Footer */
+      /* Borderless FAQ */
+      .faq-item {
+        border-bottom: 1px solid #E2E8F0;
+        padding: 18px 0;
+      }
+      .faq-item:last-child { border-bottom: none; }
+      .faq-item summary {
+        cursor: pointer;
+        list-style: none;
+        font-size: 16px;
+        font-weight: 600;
+        color: #0B1528;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .faq-item summary::-webkit-details-marker { display: none; }
+      .faq-item p {
+        margin-top: 10px;
+        font-size: 15px;
+        color: #475569;
+      }
+
       footer {
         background: #FFFFFF;
         border-top: 1px solid #F1F5F9;
@@ -289,7 +532,6 @@
       .footer-inner a { color: #2563EB; font-weight: 500; }
       .footer-inner a:hover { text-decoration: underline; }
 
-      /* Floating Scroll-to-Top */
       .scroll-top {
         position: fixed;
         bottom: 24px;
@@ -314,313 +556,403 @@
     <header>
       <div class="nav-wrap">
         <a href="#top" class="brand">
-          <img src="./assets/icon.svg" alt="Cornera" width="28" height="28" />
+          <img src="/assets/icon.svg" alt="Cornera logo" width="28" height="28" />
           <span>Cornera</span>
         </a>
-        <nav class="nav-links">
+        <nav class="nav-links" aria-label="Primary navigation">
           <a href="#features">Features</a>
           <a href="#install">Install</a>
           <a href="#verify">Verify Checksum</a>
+          <a href="#faq">FAQ</a>
           <a href="#uninstall">Uninstall</a>
           <a href="https://mohammad-shuaib.vercel.app/" target="_blank" rel="noopener noreferrer">Mohammad Shuaib</a>
         </nav>
       </div>
     </header>
 
-    <section class="wave-banner">
-      <h1>Hot Corners &amp; Hardware Shortcuts for Windows</h1>
-      <svg class="wave-svg" viewBox="0 0 1440 90" fill="none" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 70 C 320 20, 620 95, 960 40 C 1180 5, 1340 55, 1440 35" stroke="#22D3EE" stroke-width="1.5" stroke-opacity="0.5" stroke-dasharray="3 6" />
-        <path d="M0 82 C 360 35, 720 90, 1080 50 C 1260 30, 1380 70, 1440 55" stroke="#EC4899" stroke-width="1.5" stroke-opacity="0.4" stroke-dasharray="2 5" />
-      </svg>
-    </section>
+    <main>
+      <section class="wave-banner" aria-labelledby="hero-heading">
+        <h1 id="hero-heading">Hot Corners &amp; Hardware Shortcuts for Windows 11 &amp; 10</h1>
+        <svg class="wave-svg" width="1440" height="90" viewBox="0 0 1440 90" fill="none" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 70 C 320 20, 620 95, 960 40 C 1180 5, 1340 55, 1440 35" stroke="#22D3EE" stroke-width="1.5" stroke-opacity="0.5" stroke-dasharray="3 6" />
+          <path d="M0 82 C 360 35, 720 90, 1080 50 C 1260 30, 1380 70, 1440 55" stroke="#EC4899" stroke-width="1.5" stroke-opacity="0.4" stroke-dasharray="2 5" />
+        </svg>
+      </section>
 
-    <section class="download-block">
-      <div class="reading-col">
-        <h2 class="section-heading">Download Cornera</h2>
-        <p>
-          Cornera is a lightweight, 100% offline Windows utility that brings
-          precision screen hot corners and hardware F1/F2 shortcuts to your
-          desktop with zero external dependencies.
-        </p>
-        <ul class="meta-list">
-          <li><strong>Version:</strong> 1.0.0</li>
-          <li><strong>Date:</strong> December 15, 2026</li>
-          <li><strong>OS:</strong> Windows 10, Windows 11 (64-bit)</li>
-          <li><strong>Size:</strong> 5.01 MB (ZIP) / 11.45 MB (EXE)</li>
-        </ul>
-        <p>
-          Download the ZIP archive, extract <code>Cornera.exe</code>, and
-          follow the step-by-step installation guide below.
-        </p>
-        <div class="cta-center">
-          <a href="./downloads/Cornera-Windows-x64.zip" download class="pill-btn">
-            Download Cornera (.zip)
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="specs-band">
-      <h2 class="section-heading">Built for speed and reliability</h2>
-      <div class="specs-grid">
-        <div>
-          <div class="spec-num">30ms</div>
-          <div class="spec-label">Corner polling</div>
-        </div>
-        <div>
-          <div class="spec-num">8px</div>
-          <div class="spec-label">Corner hitboxes</div>
-        </div>
-        <div>
-          <div class="spec-num">100%</div>
-          <div class="spec-label">Local &amp; offline</div>
-        </div>
-        <div>
-          <div class="spec-num">0</div>
-          <div class="spec-label">External dependencies</div>
-        </div>
-      </div>
-    </section>
-
-    <section id="features" class="features-band">
-      <h2 class="section-heading">Everything you need, nothing you don&apos;t</h2>
-      <div class="features-grid">
-        <div>
-          <h3>Screen Hot Corners</h3>
+      <section id="download" class="download-block" aria-labelledby="download-heading">
+        <div class="reading-col">
+          <h2 id="download-heading" class="section-heading">Download Cornera</h2>
           <p>
-            Trigger Windows Task View (<code>Win+Tab</code>) or persistent
-            Alt-Tab (<code>Ctrl+Alt+Tab</code>) simply by moving the cursor into
-            any screen corner.
+            Cornera is a lightweight, 100% offline Windows utility that brings
+            Mac-style screen hot corners and one-key F1/F2 hardware shortcuts to
+            Windows 11 and Windows 10 with zero external dependencies.
           </p>
-        </div>
-        <div>
-          <h3>One-Key Hardware Shortcuts</h3>
+          <ul class="meta-list">
+            <li><strong>Version:</strong> 1.0.0</li>
+            <li><strong>Date:</strong> December 15, 2026</li>
+            <li><strong>OS:</strong> Windows 10, Windows 11 (64-bit)</li>
+            <li><strong>Size:</strong> 5.01 MB (ZIP) / 11.45 MB (EXE)</li>
+          </ul>
           <p>
-            Remap <code>F1</code> to Copy (<code>Ctrl+C</code>) and
-            <code>F2</code> to Paste (<code>Ctrl+V</code>) globally using native
-            Win32 low-level hooks.
+            Download the ZIP archive, extract <code>Cornera.exe</code>, and
+            follow the step-by-step installation guide below.
           </p>
-        </div>
-        <div>
-          <h3>Persistent Offline Control Panel</h3>
-          <p>
-            Customize corners, toggle hotkeys, and view 24H to Lifetime local
-            SQLite usage stats at <code>http://127.0.0.1:444</code>.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section id="install" class="editorial-band">
-      <div class="reading-col">
-        <h2 class="section-heading">Installation Guide</h2>
-
-        <div class="step-item">
-          <div class="step-title">
-            <span class="step-num">01</span>
-            <span>Download the ZIP Archive</span>
+          <div class="cta-center">
+            <a
+              id="downloadZipBtn"
+              href="/downloads/Cornera-Windows-x64.zip"
+              download
+              class="pill-btn"
+            >
+              Download Cornera (.zip)
+            </a>
           </div>
-          <p>
-            Click the Download button above to save
-            <code>Cornera-Windows-x64.zip</code> to your <code>Downloads</code>
-            folder.
-          </p>
         </div>
+      </section>
 
-        <div class="step-item">
-          <div class="step-title">
-            <span class="step-num">02</span>
-            <span>Extract Cornera.exe</span>
+      <section class="specs-band" aria-labelledby="specs-heading">
+        <h2 id="specs-heading" class="section-heading">Built for Speed and Reliability</h2>
+        <div class="specs-grid">
+          <div>
+            <div class="spec-num">30ms</div>
+            <div class="spec-label">Corner polling</div>
           </div>
-          <p>
-            Right-click <code>Cornera-Windows-x64.zip</code>, choose
-            <strong>Extract All...</strong>, and click <strong>Extract</strong>
-            to unpack <code>Cornera.exe</code>.
-          </p>
-        </div>
-
-        <div class="step-item">
-          <div class="step-title">
-            <span class="step-num">03</span>
-            <span>Run Cornera.exe (Windows SmartScreen)</span>
+          <div>
+            <div class="spec-num">8px</div>
+            <div class="spec-label">Corner hitboxes</div>
           </div>
-          <p>
-            Double-click <code>Cornera.exe</code>. Because Cornera is an
-            independent unsigned executable, Windows Defender SmartScreen may
-            show <em>&ldquo;Windows protected your PC&rdquo;</em>. Click
-            <strong>More info</strong>, then click <strong>Run anyway</strong>.
-          </p>
-        </div>
-
-        <div class="step-item">
-          <div class="step-title">
-            <span class="step-num">04</span>
-            <span>Automatic Installation &amp; First Launch</span>
+          <div>
+            <div class="spec-num">100%</div>
+            <div class="spec-label">Local &amp; offline</div>
           </div>
-          <p>
-            Cornera automatically installs itself to
-            <code>%LOCALAPPDATA%\Cornera\Cornera.exe</code>, registers Windows
-            Startup (<code>HKCU\Software\Microsoft\Windows\CurrentVersion\Run</code>),
-            runs quietly in the System Tray, and opens the local Control Panel
-            at <code>http://127.0.0.1:444</code>.
-          </p>
-        </div>
-
-        <div class="step-item">
-          <div class="step-title">
-            <span class="step-num">05</span>
-            <span>Open Settings Anytime</span>
+          <div>
+            <div class="spec-num">0</div>
+            <div class="spec-label">External dependencies</div>
           </div>
-          <p>
-            Click the Cornera icon in the Windows System Tray and press
-            <strong>Open Dashboard</strong> whenever you want to adjust hot
-            corners, hotkeys, or check usage stats. All settings are saved
-            automatically in SQLite and persist across shutdowns and reboots.
-          </p>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="verify" class="editorial-band alt">
-      <div class="reading-col">
-        <h2 class="section-heading">Verify Checksum (SHA-256)</h2>
-        <p style="color:#334155; font-size:15px; margin-bottom:16px;">
-          Verifying the SHA-256 checksum confirms your downloaded ZIP archive is
-          authentic and unmodified before running it.
-        </p>
-
-        <div class="hash-line">
-          <span id="officialHash">17A5F36B19BB0BBA406ADB2331D7234677993CD4BDAF9D79619F9686F25DA4B9</span>
-          <button
-            type="button"
-            class="copy-btn"
-            onclick="navigator.clipboard.writeText(document.getElementById('officialHash').innerText); this.innerText='Copied';"
-          >
-            Copy hash
-          </button>
-        </div>
-        <p style="font-size:13px; color:#64748B; margin-bottom:20px;">
-          Also published in <a href="./downloads/SHA256SUMS.txt" style="color:#2563EB;">SHA256SUMS.txt</a>.
-        </p>
-
-        <div class="step-item">
-          <div class="step-title">
-            <span class="step-num">01</span>
-            <span>Open PowerShell in your Downloads folder</span>
+      <section id="features" class="features-band" aria-labelledby="features-heading">
+        <h2 id="features-heading" class="section-heading">Core Windows Productivity Features</h2>
+        <div class="features-grid">
+          <div>
+            <h3>Screen Hot Corners</h3>
+            <p>
+              Trigger Windows Task View (<code>Win+Tab</code>) or persistent
+              Alt-Tab (<code>Ctrl+Alt+Tab</code>) simply by moving the cursor into
+              any screen corner.
+            </p>
           </div>
-          <p>
-            Open the folder containing <code>Cornera-Windows-x64.zip</code>,
-            click the address bar, type <code>powershell</code>, and press
-            <strong>Enter</strong>.
-          </p>
-        </div>
-
-        <div class="step-item">
-          <div class="step-title">
-            <span class="step-num">02</span>
-            <span>Run the hash command</span>
+          <div>
+            <h3>One-Key Hardware Shortcuts</h3>
+            <p>
+              Remap <code>F1</code> to Copy (<code>Ctrl+C</code>) and
+              <code>F2</code> to Paste (<code>Ctrl+V</code>) globally using native
+              Win32 low-level hooks.
+            </p>
           </div>
+          <div>
+            <h3>Persistent Offline Control Panel</h3>
+            <p>
+              Customize corners, toggle hotkeys, and view 24H to Lifetime local
+              SQLite usage stats at <code>http://127.0.0.1:444</code>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="install" class="editorial-band" aria-labelledby="install-heading">
+        <div class="reading-col">
+          <h2 id="install-heading" class="section-heading">How to Install Cornera on Windows</h2>
+
+          <div class="step-item">
+            <h3 class="step-title">
+              <span class="step-num">01</span>
+              <span>Download the ZIP Archive</span>
+            </h3>
+            <p>
+              Click the Download button above to save
+              <code>Cornera-Windows-x64.zip</code> to your <code>Downloads</code>
+              folder.
+            </p>
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-title">
+              <span class="step-num">02</span>
+              <span>Extract Cornera.exe</span>
+            </h3>
+            <p>
+              Right-click <code>Cornera-Windows-x64.zip</code>, choose
+              <strong>Extract All...</strong>, and click <strong>Extract</strong>
+              to unpack <code>Cornera.exe</code>.
+            </p>
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-title">
+              <span class="step-num">03</span>
+              <span>Run Cornera.exe (Windows SmartScreen)</span>
+            </h3>
+            <p>
+              Double-click <code>Cornera.exe</code>. Because Cornera is an
+              independent unsigned executable, Windows Defender SmartScreen may
+              show <em>&ldquo;Windows protected your PC&rdquo;</em>. Click
+              <strong>More info</strong>, then click <strong>Run anyway</strong>.
+            </p>
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-title">
+              <span class="step-num">04</span>
+              <span>Automatic Installation &amp; First Launch</span>
+            </h3>
+            <p>
+              Cornera automatically installs itself to
+              <code>%LOCALAPPDATA%\Cornera\Cornera.exe</code>, registers Windows
+              Startup (<code>HKCU\Software\Microsoft\Windows\CurrentVersion\Run</code>),
+              runs quietly in the System Tray, and opens the local Control Panel
+              at <code>http://127.0.0.1:444</code>.
+            </p>
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-title">
+              <span class="step-num">05</span>
+              <span>Open Settings Anytime</span>
+            </h3>
+            <p>
+              Click the Cornera icon in the Windows System Tray and press
+              <strong>Open Dashboard</strong> whenever you want to adjust hot
+              corners, hotkeys, or check usage stats. All settings are saved
+              automatically in SQLite and persist across shutdowns and reboots.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="verify" class="editorial-band alt" aria-labelledby="verify-heading">
+        <div class="reading-col">
+          <h2 id="verify-heading" class="section-heading">How to Verify the SHA-256 Checksum</h2>
+          <p style="color:#334155; font-size:15px; margin-bottom:16px;">
+            Verifying the SHA-256 checksum confirms your downloaded ZIP archive is
+            authentic and unmodified before running it.
+          </p>
+
           <div class="hash-line">
-            <span id="psCmd">Get-FileHash .\Cornera-Windows-x64.zip -Algorithm SHA256</span>
+            <span id="officialHash">17A5F36B19BB0BBA406ADB2331D7234677993CD4BDAF9D79619F9686F25DA4B9</span>
             <button
               type="button"
               class="copy-btn"
-              onclick="navigator.clipboard.writeText(document.getElementById('psCmd').innerText); this.innerText='Copied';"
+              onclick="navigator.clipboard.writeText(document.getElementById('officialHash').innerText); this.innerText='Copied';"
             >
-              Copy
+              Copy hash
             </button>
           </div>
-          <p style="font-size:13px; color:#64748B;">
-            Command Prompt alternative: <code>certutil -hashfile Cornera-Windows-x64.zip SHA256</code>
+          <p style="font-size:13px; color:#64748B; margin-bottom:20px;">
+            Also published in <a href="/downloads/SHA256SUMS.txt" style="color:#2563EB;">SHA256SUMS.txt</a>.
           </p>
-        </div>
 
-        <div class="step-item">
-          <div class="step-title">
-            <span class="step-num">03</span>
-            <span>Compare the output</span>
+          <div class="step-item">
+            <h3 class="step-title">
+              <span class="step-num">01</span>
+              <span>Open PowerShell in your Downloads folder</span>
+            </h3>
+            <p>
+              Open the folder containing <code>Cornera-Windows-x64.zip</code>,
+              click the address bar, type <code>powershell</code>, and press
+              <strong>Enter</strong>.
+            </p>
           </div>
-          <p>
-            Compare the <strong>Hash</strong> printed in PowerShell against the
-            official SHA-256 hash above (case-insensitive).
-          </p>
-        </div>
 
-        <div class="step-item">
-          <div class="step-title">
-            <span class="step-num">04</span>
-            <span>Confirm match</span>
+          <div class="step-item">
+            <h3 class="step-title">
+              <span class="step-num">02</span>
+              <span>Run the hash command</span>
+            </h3>
+            <div class="hash-line">
+              <span id="psCmd">Get-FileHash .\Cornera-Windows-x64.zip -Algorithm SHA256</span>
+              <button
+                type="button"
+                class="copy-btn"
+                onclick="navigator.clipboard.writeText(document.getElementById('psCmd').innerText); this.innerText='Copied';"
+              >
+                Copy
+              </button>
+            </div>
+            <p style="font-size:13px; color:#64748B;">
+              Command Prompt alternative: <code>certutil -hashfile Cornera-Windows-x64.zip SHA256</code>
+            </p>
           </div>
-          <p>
-            <strong>Exact match:</strong> The file is 100% genuine and intact.
-            <strong>Mismatch:</strong> Delete the file and download it again.
-          </p>
-        </div>
-      </div>
-    </section>
 
-    <section id="uninstall" class="editorial-band">
-      <div class="reading-col">
-        <h2 class="section-heading">Uninstall Cornera</h2>
-
-        <div class="step-item">
-          <div class="step-title">
-            <span class="step-num">01</span>
-            <span>Stop Cornera</span>
+          <div class="step-item">
+            <h3 class="step-title">
+              <span class="step-num">03</span>
+              <span>Compare the output</span>
+            </h3>
+            <p>
+              Compare the <strong>Hash</strong> printed in PowerShell against the
+              official SHA-256 hash above (case-insensitive).
+            </p>
           </div>
-          <p>
-            Open <strong>Task Manager</strong> (<code>Ctrl+Shift+Esc</code>),
-            select <strong>Cornera</strong>, and click <strong>End task</strong>
-            (or run <code>Stop-Process -Name "Cornera" -Force</code> in
-            PowerShell).
-          </p>
-        </div>
 
-        <div class="step-item">
-          <div class="step-title">
-            <span class="step-num">02</span>
-            <span>Disable Windows Startup</span>
+          <div class="step-item">
+            <h3 class="step-title">
+              <span class="step-num">04</span>
+              <span>Confirm match</span>
+            </h3>
+            <p>
+              <strong>Exact match:</strong> The file is 100% genuine and intact.
+              <strong>Mismatch:</strong> Delete the file and download it again.
+            </p>
           </div>
-          <p>
-            Open <strong>Task Manager → Startup apps</strong>, find
-            <strong>Cornera</strong>, and set it to <strong>Disabled</strong>
-            (or remove <code>Cornera</code> from
-            <code>HKCU\Software\Microsoft\Windows\CurrentVersion\Run</code>).
-          </p>
         </div>
+      </section>
 
-        <div class="step-item">
-          <div class="step-title">
-            <span class="step-num">03</span>
-            <span>Delete Local Data</span>
-          </div>
-          <p>
-            Press <code>Win+R</code>, enter <code>%LOCALAPPDATA%</code>, press
-            <strong>Enter</strong>, and delete the <strong>Cornera</strong>
-            folder.
-          </p>
+      <section id="faq" class="editorial-band" aria-labelledby="faq-heading">
+        <div class="reading-col">
+          <h2 id="faq-heading" class="section-heading">Frequently Asked Questions</h2>
+
+          <details class="faq-item">
+            <summary>How do I get Mac-style hot corners on Windows 11 or Windows 10?</summary>
+            <p>
+              Run <code>Cornera.exe</code> and assign Task View (<code>Win+Tab</code>)
+              or Alt-Tab List (<code>Ctrl+Alt+Tab</code>) to any of the four
+              screen corners in the local Control Panel. Cornera polls the
+              cursor every 30ms with an 8px corner hitbox.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Does Cornera require an internet connection or send my data anywhere?</summary>
+            <p>
+              No. Cornera is 100% offline with zero external network calls. All
+              settings and usage counts are stored locally on your PC in
+              <code>%LOCALAPPDATA%\Cornera\cornera.db</code>.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Why does Windows Defender SmartScreen warn when opening Cornera.exe?</summary>
+            <p>
+              Cornera is an independent, free utility without a paid EV
+              code-signing certificate. Windows SmartScreen displays a standard
+              warning for new unsigned executables; click <strong>More info</strong>
+              and then <strong>Run anyway</strong>, or verify the SHA-256
+              checksum first.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>How do the F1 Copy and F2 Paste shortcuts work across apps?</summary>
+            <p>
+              Cornera uses a low-level Win32 keyboard hook
+              (<code>WH_KEYBOARD_LL</code>) to suppress the default F1/F2 key
+              and synthesize hardware <code>Ctrl+C</code> and <code>Ctrl+V</code>
+              events via <code>SendInput</code>, so they work reliably across
+              Windows apps.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Do my hot corner and hotkey settings stay saved after shutting down my PC?</summary>
+            <p>
+              Yes. Every change is persisted immediately to SQLite in WAL mode
+              and loaded automatically before hooks start on Windows boot.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>How do I open the Cornera dashboard or completely uninstall it?</summary>
+            <p>
+              Click the Cornera icon in the Windows System Tray and select
+              <strong>Open Dashboard</strong>. To uninstall, end
+              <code>Cornera.exe</code> in Task Manager, disable Cornera in
+              Startup apps, and delete the
+              <code>%LOCALAPPDATA%\Cornera\</code> folder.
+            </p>
+          </details>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <section id="uninstall" class="editorial-band alt" aria-labelledby="uninstall-heading">
+        <div class="reading-col">
+          <h2 id="uninstall-heading" class="section-heading">How to Uninstall Cornera</h2>
+
+          <div class="step-item">
+            <h3 class="step-title">
+              <span class="step-num">01</span>
+              <span>Stop Cornera</span>
+            </h3>
+            <p>
+              Open <strong>Task Manager</strong> (<code>Ctrl+Shift+Esc</code>),
+              select <strong>Cornera</strong>, and click <strong>End task</strong>
+              (or run <code>Stop-Process -Name "Cornera" -Force</code> in
+              PowerShell).
+            </p>
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-title">
+              <span class="step-num">02</span>
+              <span>Disable Windows Startup</span>
+            </h3>
+            <p>
+              Open <strong>Task Manager → Startup apps</strong>, find
+              <strong>Cornera</strong>, and set it to <strong>Disabled</strong>
+              (or remove <code>Cornera</code> from
+              <code>HKCU\Software\Microsoft\Windows\CurrentVersion\Run</code>).
+            </p>
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-title">
+              <span class="step-num">03</span>
+              <span>Delete Local Data</span>
+            </h3>
+            <p>
+              Press <code>Win+R</code>, enter <code>%LOCALAPPDATA%</code>, press
+              <strong>Enter</strong>, and delete the <strong>Cornera</strong>
+              folder.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
 
     <footer>
       <div class="footer-inner">
         <div style="display:flex; align-items:center; gap:10px;">
-          <img src="./assets/icon.svg" alt="Cornera" width="20" height="20" />
+          <img src="/assets/icon.svg" alt="Cornera logo" width="20" height="20" />
           <span>Cornera • Windows x64 • 100% Local</span>
         </div>
         <div style="display:flex; align-items:center; gap:16px;">
-          <a href="./downloads/SHA256SUMS.txt">SHA256SUMS.txt</a>
+          <a href="/downloads/SHA256SUMS.txt">SHA256SUMS.txt</a>
           <span>Built by <a href="https://mohammad-shuaib.vercel.app/" target="_blank" rel="noopener noreferrer">Mohammad Shuaib</a></span>
         </div>
       </div>
     </footer>
 
     <a href="#top" class="scroll-top" aria-label="Scroll to top">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M18 15l-6-6-6 6" />
       </svg>
     </a>
+
+    <script>
+      (function () {
+        var btn = document.getElementById('downloadZipBtn');
+        if (btn) {
+          btn.addEventListener('click', function () {
+            if (typeof window.gtag === 'function') {
+              window.gtag('event', 'download_zip', {
+                event_category: 'downloads',
+                event_label: 'Cornera-Windows-x64.zip'
+              });
+            }
+          });
+        }
+      })();
+    </script>
   </body>
 </html>
